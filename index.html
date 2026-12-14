@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aurell & Arif — Wedding Budget & Planner</title>
+  <title>Aurell &amp; Arif — Wedding Planner &amp; Live Budget</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -62,9 +62,8 @@
       background-color: #FAF8F5;
       color: #26221E;
       overflow-x: hidden;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
     }
-    /* Custom Scrollbar for horizontal pills */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -72,7 +71,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Bottom sheet slide-up transition */
     .sheet-backdrop {
       transition: opacity 0.25s ease;
     }
@@ -86,7 +84,6 @@
     .sheet-hidden .sheet-panel {
       transform: translateY(100%);
     }
-    /* Custom Checkbox */
     .custom-check:checked {
       background-color: #1E6B52;
       border-color: #1E6B52;
@@ -98,47 +95,58 @@
     .animate-pulse-soft {
       animation: pulseSoft 2.5s infinite ease-in-out;
     }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-fast {
+      animation: spinSlow 0.8s linear infinite;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sage-100 selection:text-sage-700">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-200/80">
     <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
       <div class="flex items-center justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-sage-600"></span>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Wedding Planner & Budget</p>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="liveStatusPill" onclick="openSettingsModal()"
+                  class="cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-bold text-amber-800 transition hover:bg-amber-100">
+              <span id="liveStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="liveStatusText">Sinkronisasi...</span>
+            </span>
           </div>
-          <h1 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">Aurell &amp; Arif</h1>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight mt-0.5 truncate">Aurell &amp; Arif</h1>
         </div>
 
-        <div class="flex items-center gap-2">
-          <!-- Link ke Google Sheet Asli -->
-          <a href="https://docs.google.com/spreadsheets/d/1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio/edit"
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Tombol Refresh Live dari Google Sheet -->
+          <button onclick="syncFromGoogleSheets(true)"
+                  id="btnRefreshSheet"
+                  title="Tarik Data Terbaru dari Google Sheet"
+                  class="inline-flex items-center justify-center min-w-[42px] min-h-[42px] rounded-2xl bg-white border border-cream-200 text-stone-700 hover:bg-cream-100 active:scale-95 transition shadow-sm">
+            <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4 text-sage-600"></i>
+          </button>
+
+          <!-- Link Langsung ke Google Sheet nikahh -->
+          <a href="https://docs.google.com/spreadsheets/d/1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio/edit?gid=1096078326#gid=1096078326"
              target="_blank"
              rel="noopener noreferrer"
              title="Buka Google Sheet nikahh"
-             class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-2xl bg-white border border-cream-200 text-stone-700 hover:bg-cream-100 active:scale-95 transition text-xs font-semibold shadow-sm">
-            <svg class="w-4 h-4 text-sage-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-              <line x1="3" y1="9" x2="21" y2="9"></line>
-              <line x1="3" y1="15" x2="21" y2="15"></line>
-              <line x1="9" y1="9" x2="9" y2="21"></line>
-            </svg>
-            <span class="hidden sm:inline">Google Sheet</span>
-            <span class="sm:hidden">Sheet</span>
+             class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white active:scale-95 transition text-xs font-bold shadow-sm">
+            <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Sheet nikahh</span>
+            <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
           </a>
 
-          <!-- Tombol Sync / Pengaturan -->
+          <!-- Pengaturan Auto-Sync -->
           <button onclick="openSettingsModal()"
-                  aria-label="Pengaturan & Sync"
-                  class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-cream-200 text-stone-700 hover:bg-cream-100 active:scale-95 transition shadow-sm">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span id="syncIndicatorDot" class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-sage-500 ring-2 ring-white"></span>
+                  aria-label="Pengaturan Sync"
+                  class="relative inline-flex items-center justify-center min-w-[42px] min-h-[42px] rounded-2xl bg-white border border-cream-200 text-stone-700 hover:bg-cream-100 active:scale-95 transition shadow-sm">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span id="syncIndicatorDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-sage-500 ring-2 ring-white"></span>
           </button>
         </div>
       </div>
@@ -146,11 +154,11 @@
       <!-- Mode Toggle: Realisasi vs Realisasi + Forecast -->
       <div class="mt-2.5 bg-cream-200/70 p-1 rounded-2xl grid grid-cols-2 gap-1">
         <button id="btnModeRealisasi" onclick="setCalcMode('realisasi')"
-                class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5">
-          <span>Mode: Realisasi Saja</span>
+                class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5">
+          <span>Realisasi Saja</span>
         </button>
         <button id="btnModeForecast" onclick="setCalcMode('forecast')"
-                class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5">
+                class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5">
           <span>Realisasi + Forecast</span>
         </button>
       </div>
@@ -173,12 +181,12 @@
             <span id="kpiModeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide backdrop-blur-sm">
               ● Realisasi Saja
             </span>
-            <span class="text-xs text-emerald-100/90 font-medium">Update: <span id="lastUpdateText">Hari ini</span></span>
+            <span class="text-[11px] text-emerald-100/90 font-medium">Update: <span id="lastUpdateText">Baru saja</span></span>
           </div>
 
           <p class="mt-3 text-xs sm:text-sm text-emerald-100 font-medium">Saldo Bersih / Deviasi (Income - Outcome)</p>
           <div class="mt-1 flex items-baseline justify-between gap-2">
-            <h2 id="kpiNetBalance" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rp 4.400.000</h2>
+            <h2 id="kpiNetBalance" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rp 2.543.500</h2>
           </div>
 
           <!-- Sub-KPI Grid: Income & Outcome -->
@@ -188,8 +196,8 @@
                 <span class="w-5 h-5 rounded-full bg-emerald-400/25 flex items-center justify-center text-[11px]">↓</span>
                 <span>Total Income</span>
               </div>
-              <p id="kpiTotalIncome" class="mt-1 text-base sm:text-lg font-bold text-white">Rp 7.000.000</p>
-              <p id="kpiIncomeBreakdown" class="mt-0.5 text-[11px] text-emerald-100/80">Realisasi Rp 7jt • Forecast Rp 13,5jt</p>
+              <p id="kpiTotalIncome" class="mt-1 text-base sm:text-lg font-bold text-white">Rp 8.000.000</p>
+              <p id="kpiIncomeBreakdown" class="mt-0.5 text-[11px] text-emerald-100/80">Realisasi Rp 8jt • Forecast Rp 13,5jt</p>
             </div>
 
             <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
@@ -197,8 +205,8 @@
                 <span class="w-5 h-5 rounded-full bg-rose-400/30 flex items-center justify-center text-[11px]">↑</span>
                 <span>Total Outcome</span>
               </div>
-              <p id="kpiTotalOutcome" class="mt-1 text-base sm:text-lg font-bold text-white">Rp 2.600.000</p>
-              <p id="kpiOutcomeCount" class="mt-0.5 text-[11px] text-emerald-100/80">2 transaksi tercatat</p>
+              <p id="kpiTotalOutcome" class="mt-1 text-base sm:text-lg font-bold text-white">Rp 5.456.500</p>
+              <p id="kpiOutcomeCount" class="mt-0.5 text-[11px] text-emerald-100/80">5 transaksi tercatat</p>
             </div>
           </div>
         </div>
@@ -208,7 +216,7 @@
       <div class="bg-white rounded-3xl p-4 border border-cream-200/80 shadow-soft">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold text-stone-800">Catat Cepat Sekali Ketuk</h3>
-          <span class="text-[11px] text-stone-400 font-medium">Langsung masuk rekap</span>
+          <span class="text-[11px] text-stone-400 font-medium">Auto-hitung &amp; siap tempel</span>
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           <button onclick="openQuickAdd('pengeluaran')"
@@ -231,6 +239,22 @@
         </div>
       </div>
 
+      <!-- RINGKASAN PER KATEGORI PENGELUARAN (GEDUNG, SERAGAM, DLL) -->
+      <div class="bg-white rounded-3xl p-4 border border-cream-200/80 shadow-soft space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-stone-800">Pengeluaran per Kategori</h3>
+            <p class="text-[11px] text-stone-500">Sesuai pengelompokan di sheet Pengeluaran</p>
+          </div>
+          <button onclick="switchTab('transaksi'); setTxFilter('pengeluaran');" class="min-h-[34px] px-3 rounded-xl bg-cream-100 text-stone-700 text-xs font-bold hover:bg-cream-200 transition">
+            Rincian →
+          </button>
+        </div>
+        <div id="categoryBreakdownContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
       <!-- PIC CONTRIBUTION SUMMARY (AURELL VS ARIF) -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-white rounded-3xl p-4 border border-cream-200/80 shadow-soft">
@@ -245,7 +269,7 @@
             </div>
             <div class="flex justify-between text-xs">
               <span class="text-stone-500">Outcome:</span>
-              <span id="picAurellOutcome" class="font-bold text-roseclay-600">Rp 2.600.000</span>
+              <span id="picAurellOutcome" class="font-bold text-roseclay-600">Rp 4.456.500</span>
             </div>
           </div>
         </div>
@@ -258,17 +282,17 @@
           <div class="mt-3 space-y-1.5">
             <div class="flex justify-between text-xs">
               <span class="text-stone-500">Income:</span>
-              <span id="picArifIncome" class="font-bold text-sage-600">Rp 0</span>
+              <span id="picArifIncome" class="font-bold text-sage-600">Rp 1.000.000</span>
             </div>
             <div class="flex justify-between text-xs">
               <span class="text-stone-500">Outcome:</span>
-              <span id="picArifOutcome" class="font-bold text-roseclay-600">Rp 0</span>
+              <span id="picArifOutcome" class="font-bold text-roseclay-600">Rp 1.000.000</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PROGRESS SESERAHAN & ESTIMASI VENDOR MINI PREVIEW -->
+      <!-- PROGRESS SESERAHAN MINI PREVIEW -->
       <div class="bg-white rounded-3xl p-4 border border-cream-200/80 shadow-soft space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -301,42 +325,44 @@
     <!-- ==================== TAB 2: TRANSAKSI ==================== -->
     <section id="tab-transaksi" class="tab-section hidden space-y-4">
       <div class="bg-white rounded-3xl p-4 border border-cream-200/80 shadow-soft space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="text-lg font-bold text-stone-900">Buku Kas Transaksi</h2>
-          <button onclick="exportCSV()" class="min-h-[40px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 text-xs font-bold flex items-center gap-1.5 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            Ekspor CSV
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="btnClearLocalDrafts" onclick="askClearLocalTransactions()" class="hidden min-h-[38px] px-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition">
+              Bersihkan Draft Lokal
+            </button>
+            <button onclick="exportCSV()" class="min-h-[38px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>CSV</span>
+            </button>
+          </div>
         </div>
 
         <!-- Search Bar -->
         <div class="relative">
-          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="M21 21l-4.35-4.35"></path>
-          </svg>
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
           <input id="txSearchInput" type="text" oninput="renderTransactions()"
-                 placeholder="Cari item (misal: THR, Bahan, Venue)..."
+                 placeholder="Cari item (misal: DP Gedung, Jarik, Gaji, THR)..."
                  class="w-full min-h-[44px] pl-10 pr-4 rounded-2xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-600 focus:bg-white transition" />
         </div>
 
         <!-- Filter Chips -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="setTxFilter('all')" data-filter="all" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">Semua</button>
-          <button onclick="setTxFilter('pengeluaran')" data-filter="pengeluaran" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">Pengeluaran</button>
-          <button onclick="setTxFilter('income_realisasi')" data-filter="income_realisasi" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">Income Realisasi</button>
-          <button onclick="setTxFilter('income_forecast')" data-filter="income_forecast" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">Income Forecast</button>
-          <button onclick="setTxFilter('Aurell')" data-filter="Aurell" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">PIC: Aurell</button>
-          <button onclick="setTxFilter('Arif')" data-filter="Arif" class="tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition">PIC: Arif</button>
+          <button onclick="setTxFilter('all')" data-filter="all" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Semua</button>
+          <button onclick="setTxFilter('pengeluaran')" data-filter="pengeluaran" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Pengeluaran</button>
+          <button onclick="setTxFilter('income_realisasi')" data-filter="income_realisasi" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Income Realisasi</button>
+          <button onclick="setTxFilter('income_forecast')" data-filter="income_forecast" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Income Forecast</button>
+          <button onclick="setTxFilter('GEDUNG')" data-filter="GEDUNG" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Kat: GEDUNG</button>
+          <button onclick="setTxFilter('SERAGAM')" data-filter="SERAGAM" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">Kat: SERAGAM</button>
+          <button onclick="setTxFilter('Aurell')" data-filter="Aurell" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">PIC: Aurell</button>
+          <button onclick="setTxFilter('Arif')" data-filter="Arif" class="tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition">PIC: Arif</button>
         </div>
       </div>
 
       <!-- Filtered Summary Strip -->
       <div class="flex items-center justify-between px-2 text-xs text-stone-500 font-medium">
-        <span id="txCountLabel">Menampilkan 4 transaksi</span>
-        <span id="txFilteredTotalLabel" class="font-bold text-stone-800">Total: Rp 23.100.000</span>
+        <span id="txCountLabel">Menampilkan 8 transaksi</span>
+        <span id="txFilteredTotalLabel" class="font-bold text-stone-800">Total: Rp 26.956.500</span>
       </div>
 
       <!-- Transaction Cards List -->
@@ -352,7 +378,15 @@
           <h2 class="text-lg font-bold text-stone-900">Rekap Bulanan (Balance)</h2>
           <span id="balanceBadgeMode" class="px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 text-[11px] font-bold">Realisasi</span>
         </div>
-        <p class="text-xs text-stone-500 mb-4">Otomatis menghitung SUMIF per bulan seperti rumus sheet Balance (`Income - Outcome`).</p>
+        <p class="text-xs text-stone-500 mb-3">Otomatis menjumlahkan Income &amp; Outcome per bulan (`sept`/`Sept`, `des`/`Des`).</p>
+
+        <!-- Catatan Koreksi Rumus Balance Sheet -->
+        <div class="mb-4 p-3 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex items-start gap-2.5 text-[11px] text-amber-900 leading-relaxed">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Info Sinkronisasi Balance:</strong> Di Google Sheet sel <code>Balance!D4</code> (<code>sept</code>), Outcome masih tertulis <code>Rp 0</code> karena baris <em>DP Gedung (Rp 1.000.000)</em> belum masuk rentang rumus. Dashboard ini otomatis menghitungnya agar saldo bersih Anda selalu akurat.
+          </div>
+        </div>
 
         <!-- Responsive SVG Bar Chart -->
         <div class="bg-cream-50 rounded-2xl p-3.5 border border-cream-200/70 mb-4">
@@ -396,7 +430,7 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-stone-900">Checklist Seserahan</h2>
-            <p class="text-xs text-stone-500 mt-0.5">Centang jika sudah dibeli atau catat langsung ke Pengeluaran.</p>
+            <p class="text-xs text-stone-500 mt-0.5">Buka link belanja, tandai sudah dibeli, atau catat langsung ke Pengeluaran.</p>
           </div>
           <button onclick="openAddSeserahanModal()"
                   class="shrink-0 min-h-[42px] px-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm active:scale-95 transition">
@@ -433,7 +467,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: VENDOR & TAMU ==================== -->
+    <!-- ==================== TAB 5: VENUE & TAMU ==================== -->
     <section id="tab-vendor" class="tab-section hidden space-y-5">
 
       <!-- Ringkasan Tamu Undangan -->
@@ -441,10 +475,10 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-lg font-bold text-stone-900">Rekap Tamu Undangan</h2>
-            <p class="text-xs text-stone-500">Data dari sheet Tamu Cikito &amp; Tamu Bidadari</p>
+            <p class="text-xs text-stone-500">Data dari sheet tamu cikito &amp; Tamu bidadari</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-goldwarm-50 text-goldwarm-600 text-xs font-bold border border-goldwarm-100">
-            Total: 169 Tercatat
+            Total: 169 / 500 Pax
           </span>
         </div>
 
@@ -453,24 +487,24 @@
           <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/80 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-stone-800">Tamu Cikito</span>
-              <span class="text-xs font-bold text-sage-700 bg-sage-50 px-2.5 py-0.5 rounded-full">81 / 250 Undangan</span>
+              <span id="tamuCikitoCount" class="text-xs font-bold text-sage-700 bg-sage-50 px-2.5 py-0.5 rounded-full">81 / 250 Undangan</span>
             </div>
             <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
-              <div class="h-full bg-sage-600 rounded-full" style="width: 32.4%"></div>
+              <div id="tamuCikitoBar" class="h-full bg-sage-600 rounded-full" style="width: 32.4%"></div>
             </div>
-            <p class="text-[11px] text-stone-500">Terisi 32.4% dari target kuota 250 undangan.</p>
+            <p id="tamuCikitoSub" class="text-[11px] text-stone-500">Terisi 32.4% • Sisa kuota 169 undangan.</p>
           </div>
 
           <!-- Tamu Bidadari -->
           <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/80 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold text-stone-800">Tamu Bidadari</span>
-              <span class="text-xs font-bold text-goldwarm-600 bg-goldwarm-50 px-2.5 py-0.5 rounded-full">88 / 250 Pax</span>
+              <span id="tamuBidadariCount" class="text-xs font-bold text-goldwarm-600 bg-goldwarm-50 px-2.5 py-0.5 rounded-full">88 / 250 Pax</span>
             </div>
             <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
-              <div class="h-full bg-goldwarm-500 rounded-full" style="width: 35.2%"></div>
+              <div id="tamuBidadariBar" class="h-full bg-goldwarm-500 rounded-full" style="width: 35.2%"></div>
             </div>
-            <p class="text-[11px] text-stone-500">Terisi 35.2% dari 250 baris daftar tamu.</p>
+            <p id="tamuBidadariSub" class="text-[11px] text-stone-500">Terisi 35.2% • Sisa kuota 162 pax.</p>
           </div>
         </div>
       </div>
@@ -503,51 +537,38 @@
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-cream-200 pb-safe">
     <div class="max-w-3xl mx-auto grid grid-cols-5 h-[66px]">
       <button onclick="switchTab('ringkasan')" data-tab="ringkasan" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-        </svg>
+        <i data-lucide="home" class="w-5 h-5"></i>
         <span>Ringkasan</span>
       </button>
 
       <button onclick="switchTab('transaksi')" data-tab="transaksi" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-        </svg>
+        <i data-lucide="receipt" class="w-5 h-5"></i>
         <span>Transaksi</span>
       </button>
 
       <button onclick="switchTab('balance')" data-tab="balance" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-        </svg>
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
         <span>Balance</span>
       </button>
 
       <button onclick="switchTab('seserahan')" data-tab="seserahan" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-        </svg>
+        <i data-lucide="gift" class="w-5 h-5"></i>
         <span>Seserahan</span>
       </button>
 
       <button onclick="switchTab('vendor')" data-tab="vendor" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-        </svg>
-        <span>Vendor</span>
+        <i data-lucide="building-2" class="w-5 h-5"></i>
+        <span>Venue &amp; Tamu</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MODAL 1: QUICK-ADD BOTTOM SHEET ==================== -->
   <div id="quickAddModal" class="fixed inset-0 z-50 sheet-hidden pointer-events-none">
-    <!-- Backdrop -->
     <div onclick="closeQuickAdd()" class="sheet-backdrop fixed inset-0 bg-stone-900/50 backdrop-blur-[2px] pointer-events-auto"></div>
 
-    <!-- Bottom Sheet Panel -->
     <div class="sheet-panel fixed bottom-0 inset-x-0 max-w-2xl mx-auto bg-white rounded-t-[32px] shadow-sheet pointer-events-auto max-h-[92vh] overflow-y-auto">
       <div class="p-5 sm:p-6 space-y-4">
-        <!-- Drag Handle -->
         <div class="w-12 h-1.5 bg-cream-200 rounded-full mx-auto"></div>
 
         <div class="flex items-center justify-between">
@@ -558,7 +579,7 @@
         <form id="quickAddForm" onsubmit="handleSaveTransaction(event)" class="space-y-4">
           <input type="hidden" id="editTxId" value="" />
 
-          <!-- 1. Jenis Transaksi (Chip Buttons) -->
+          <!-- 1. Jenis Transaksi -->
           <div>
             <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Jenis Transaksi</label>
             <div class="grid grid-cols-3 gap-2">
@@ -577,6 +598,19 @@
             </div>
           </div>
 
+          <!-- 1b. Kategori Pengeluaran (Muncul saat jenis = pengeluaran) -->
+          <div id="categorySelectorWrap">
+            <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Kategori Pengeluaran</label>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" onclick="selectCategory('GEDUNG')" data-cat="GEDUNG" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">GEDUNG</button>
+              <button type="button" onclick="selectCategory('SERAGAM')" data-cat="SERAGAM" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">SERAGAM</button>
+              <button type="button" onclick="selectCategory('SESERAHAN')" data-cat="SESERAHAN" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">SESERAHAN</button>
+              <button type="button" onclick="selectCategory('CATERING')" data-cat="CATERING" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">CATERING</button>
+              <button type="button" onclick="selectCategory('DEKOR & MUA')" data-cat="DEKOR & MUA" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">DEKOR &amp; MUA</button>
+              <button type="button" onclick="selectCategory('LAINNYA')" data-cat="LAINNYA" class="cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border text-xs font-bold transition">LAINNYA</button>
+            </div>
+          </div>
+
           <!-- 2. Nominal Input + Quick Add Chips -->
           <div>
             <label for="txAmountInput" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Nominal (Rp)</label>
@@ -587,13 +621,13 @@
                      placeholder="0"
                      class="w-full min-h-[54px] pl-12 pr-4 rounded-2xl bg-cream-50 border-2 border-cream-200 text-2xl font-extrabold text-stone-900 focus:outline-none focus:border-sage-600 focus:bg-white transition" />
             </div>
-            <!-- Quick Nominal Chips -->
             <div class="flex gap-2 mt-2 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="addQuickNominal(100000)" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+100rb</button>
-              <button type="button" onclick="addQuickNominal(500000)" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+500rb</button>
-              <button type="button" onclick="addQuickNominal(1000000)" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+1jt</button>
-              <button type="button" onclick="addQuickNominal(5000000)" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+5jt</button>
-              <button type="button" onclick="clearNominal()" class="shrink-0 min-h-[38px] px-3 rounded-xl bg-roseclay-50 text-roseclay-600 text-xs font-bold transition">Reset</button>
+              <button type="button" onclick="addQuickNominal(50000)" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+50rb</button>
+              <button type="button" onclick="addQuickNominal(100000)" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+100rb</button>
+              <button type="button" onclick="addQuickNominal(500000)" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+500rb</button>
+              <button type="button" onclick="addQuickNominal(1000000)" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+1jt</button>
+              <button type="button" onclick="addQuickNominal(5000000)" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 text-xs font-bold text-stone-700 transition">+5jt</button>
+              <button type="button" onclick="clearNominal()" class="shrink-0 min-h-[36px] px-3 rounded-xl bg-roseclay-50 text-roseclay-600 text-xs font-bold transition">Reset</button>
             </div>
           </div>
 
@@ -601,16 +635,14 @@
           <div>
             <label for="txItemInput" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Nama Item / Keterangan</label>
             <input id="txItemInput" type="text" required
-                   placeholder="Contoh: DP Venue, Seserahan, Gaji/Bonus..."
+                   placeholder="Contoh: Termin Gedung, Bahan Seragam, Gaji..."
                    class="w-full min-h-[46px] px-4 rounded-2xl bg-cream-50 border border-cream-200 text-sm font-medium focus:outline-none focus:border-sage-600 focus:bg-white transition" />
-            <!-- Saran Cepat -->
             <div class="flex gap-1.5 mt-2 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="fillItemSuggestion('DP Venue')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">DP Venue</button>
-              <button type="button" onclick="fillItemSuggestion('Seserahan')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Seserahan</button>
-              <button type="button" onclick="fillItemSuggestion('Kain / Bahan')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Kain / Bahan</button>
-              <button type="button" onclick="fillItemSuggestion('Catering')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Catering</button>
-              <button type="button" onclick="fillItemSuggestion('Dekorasi & MUA')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Dekorasi &amp; MUA</button>
-              <button type="button" onclick="fillItemSuggestion('Tabungan Bulanan')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Tabungan</button>
+              <button type="button" onclick="fillItemSuggestion('DP / Termin Gedung', 'GEDUNG')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Termin Gedung</button>
+              <button type="button" onclick="fillItemSuggestion('Bahan Seragam Keluarga', 'SERAGAM')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Bahan Seragam</button>
+              <button type="button" onclick="fillItemSuggestion('Seserahan', 'SESERAHAN')" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Seserahan</button>
+              <button type="button" onclick="fillItemSuggestion('Gaji Bulanan', null)" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Gaji Bulanan</button>
+              <button type="button" onclick="fillItemSuggestion('Tabungan Bersama', null)" class="shrink-0 min-h-[34px] px-2.5 rounded-lg bg-cream-100/80 text-[11px] font-semibold text-stone-600 hover:bg-cream-200">Tabungan</button>
             </div>
           </div>
 
@@ -661,6 +693,11 @@
                  class="w-full min-h-[46px] px-4 rounded-2xl bg-cream-50 border border-cream-200 text-sm font-medium focus:outline-none focus:border-sage-600" />
         </div>
         <div>
+          <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Merk / Toko</label>
+          <input id="newSeserahanBrand" type="text" placeholder="Misal: Sephora / Zalora"
+                 class="w-full min-h-[46px] px-4 rounded-2xl bg-cream-50 border border-cream-200 text-sm font-medium focus:outline-none focus:border-sage-600" />
+        </div>
+        <div>
           <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Estimasi Harga (Rp)</label>
           <input id="newSeserahanPrice" type="text" inputmode="numeric" required oninput="formatCurrencyInput(this)" placeholder="500.000"
                  class="w-full min-h-[46px] px-4 rounded-2xl bg-cream-50 border border-cream-200 text-lg font-bold focus:outline-none focus:border-sage-600" />
@@ -672,60 +709,115 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: PENGATURAN & SYNC GOOGLE SHEETS ==================== -->
+  <!-- ==================== MODAL 3: PENGATURAN & LIVE SYNC GOOGLE SHEETS ==================== -->
   <div id="settingsModal" class="fixed inset-0 z-50 sheet-hidden pointer-events-none">
     <div onclick="closeSettingsModal()" class="sheet-backdrop fixed inset-0 bg-stone-900/50 backdrop-blur-[2px] pointer-events-auto"></div>
     <div class="sheet-panel fixed bottom-0 inset-x-0 max-w-2xl mx-auto bg-white rounded-t-[32px] shadow-sheet pointer-events-auto max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5">
       <div class="w-12 h-1.5 bg-cream-200 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900">Sync &amp; Cadangan Data</h3>
-          <p class="text-xs text-stone-500">Hubungkan langsung ke Google Sheet "nikahh" atau ekspor data.</p>
+          <h3 class="text-lg font-extrabold text-stone-900">Koneksi Langsung Google Sheets</h3>
+          <p class="text-xs text-stone-500">ID Sheet: <code class="bg-cream-100 px-1.5 py-0.5 rounded text-[10px]">1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio</code></p>
         </div>
         <button onclick="closeSettingsModal()" class="min-w-[40px] min-h-[40px] rounded-full bg-cream-100 text-stone-600 flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- Apps Script Webhook URL Input -->
+      <!-- Status Live Reader (Baca Otomatis dari Sheet) -->
+      <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-stone-800 uppercase tracking-wider">1. Baca Otomatis (Live Read)</span>
+          <span id="modalLiveReadBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Mode Offline Cache</span>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Dashboard otomatis menarik data terbaru dari tab <strong>Income</strong>, <strong>Pengeluaran</strong>, dan <strong>Seserahan</strong> setiap kali dibuka. Pastikan pengaturan berbagi Google Sheet adalah <strong>"Siapa saja yang memiliki link dapat melihat (Viewer)"</strong> agar HP dapat membaca live.
+        </p>
+        <div class="flex gap-2">
+          <button onclick="syncFromGoogleSheets(true)" class="flex-1 min-h-[40px] rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold transition">
+            Tarik Data Sekarang
+          </button>
+          <a href="https://docs.google.com/spreadsheets/d/1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio/edit?gid=1096078326#gid=1096078326"
+             target="_blank" rel="noopener noreferrer"
+             class="min-h-[40px] px-3.5 rounded-xl bg-white border border-cream-300 text-stone-700 text-xs font-bold inline-flex items-center gap-1">
+            <span>Buka Sheet</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Apps Script Webhook URL Input (Tulis Otomatis ke Sheet) -->
       <div class="bg-sage-50/70 rounded-2xl p-4 border border-sage-100 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-sage-700 uppercase tracking-wider">Auto-Sync Google Apps Script</span>
+          <span class="text-xs font-extrabold text-sage-700 uppercase tracking-wider">2. Kirim Otomatis dari HP (Auto-Write)</span>
           <span id="webhookStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Belum Aktif</span>
         </div>
         <p class="text-xs text-stone-600 leading-relaxed">
-          Tempel URL Web App dari Google Apps Script agar setiap transaksi baru di HP otomatis tercatat ke tab <strong>Income</strong> / <strong>Pengeluaran</strong> di Google Sheet.
+          Tempel URL Web App Google Apps Script agar setiap input di HP otomatis masuk ke kategori yang sesuai (<strong>GEDUNG</strong> / <strong>SERAGAM</strong> / <strong>Realisasi</strong> / <strong>Forecast</strong>) di spreadsheet Anda.
         </p>
         <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/..../exec"
                class="w-full min-h-[44px] px-3.5 rounded-xl bg-white border border-sage-200 text-xs font-medium focus:outline-none focus:border-sage-600" />
         <div class="flex gap-2">
           <button onclick="saveWebhookUrl()" class="flex-1 min-h-[42px] rounded-xl bg-sage-600 text-white text-xs font-bold hover:bg-sage-700 transition">
-            Simpan URL Sync
+            Simpan URL Auto-Write
           </button>
           <button onclick="copyAppsScriptCode()" class="min-h-[42px] px-3.5 rounded-xl bg-white border border-sage-200 text-sage-700 text-xs font-bold hover:bg-sage-50 transition">
             Salin Kode Script
           </button>
         </div>
 
-        <!-- Collapsible Script Preview -->
         <details class="text-xs text-stone-600 pt-1">
-          <summary class="cursor-pointer font-bold text-sage-700 select-none">Lihat panduan &amp; kode Apps Script (1 menit)</summary>
+          <summary class="cursor-pointer font-bold text-sage-700 select-none">Lihat kode Apps Script sesuai struktur kategori baru</summary>
           <ol class="list-decimal list-inside space-y-1 mt-2 text-[11px] text-stone-600">
-            <li>Buka Google Sheet <strong>nikahh</strong> &rarr; klik <strong>Ekstensi &rarr; Apps Script</strong>.</li>
-            <li>Hapus kode lama, tempel kode di bawah, lalu klik <strong>Terapkan (Deploy) &rarr; Deployment Baru</strong>.</li>
-            <li>Pilih jenis <strong>Aplikasi Web</strong>, akses: <strong>Siapa saja (Anyone)</strong>, lalu salin URL-nya ke kolom di atas.</li>
+            <li>Buka spreadsheet <strong>nikahh</strong> &rarr; <strong>Ekstensi &rarr; Apps Script</strong>.</li>
+            <li>Tempel kode di bawah, klik <strong>Terapkan &rarr; Deployment Baru</strong>, pilih <strong>Aplikasi Web</strong> (Akses: <strong>Siapa saja</strong>).</li>
+            <li>Salin URL Web App yang muncul ke kolom di atas.</li>
           </ol>
           <pre id="appsScriptSnippet" class="mt-2 p-3 rounded-xl bg-stone-900 text-emerald-300 text-[10px] overflow-x-auto leading-relaxed">function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = JSON.parse(e.postData.contents);
-  var sheetName = data.type === 'pengeluaran' ? 'Pengeluaran' : 'Income';
-  var sheet = ss.getSheetByName(sheetName);
-  var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sept','Okt','Nov','Des'];
   var d = new Date(data.date);
+  var dayNum = d.getDate();
   var monthShort = months[d.getMonth()];
+  var yearNum = d.getFullYear();
+
   if (data.type === 'pengeluaran') {
-    sheet.appendRow(['', data.item, data.pic, data.date, monthShort, '', data.amount]);
+    var sheet = ss.getSheetByName('Pengeluaran');
+    var cat = (data.category || 'LAINNYA').toUpperCase();
+    var lastRow = sheet.getLastRow();
+    var vals = sheet.getRange(1, 2, lastRow, 1).getValues();
+    var insertAt = lastRow + 1;
+    for (var i = 0; i &lt; vals.length; i++) {
+      if (String(vals[i][0]).trim().toUpperCase() === cat) {
+        for (var j = i + 1; j &lt; vals.length; j++) {
+          if (String(vals[j][0]).toLowerCase().indexOf('subtotal') !== -1) {
+            sheet.insertRowBefore(j + 1);
+            insertAt = j + 1;
+            break;
+          }
+        }
+        break;
+      }
+    }
+    sheet.getRange(insertAt, 2, 1, 7).setValues([[data.item, data.pic, dayNum, monthShort, yearNum, data.amount, '']]);
   } else {
-    var kategori = data.type === 'income_forecast' ? 'Forecast' : 'Realisasi';
-    sheet.appendRow(['', data.item + ' (' + kategori + ')', data.pic, data.date, monthShort, '', data.amount]);
+    var incSheet = ss.getSheetByName('Income');
+    var targetLabel = data.type === 'income_forecast' ? 'Forecast' : 'Realisasi';
+    var lastR = incSheet.getLastRow();
+    var colB = incSheet.getRange(1, 2, lastR, 1).getValues();
+    var rowPos = lastR + 1;
+    for (var k = 0; k &lt; colB.length; k++) {
+      if (String(colB[k][0]).trim().toLowerCase() === targetLabel.toLowerCase()) {
+        for (var m = k + 1; m &lt; colB.length; m++) {
+          if (String(colB[m][0]).toLowerCase().indexOf('total') !== -1) {
+            incSheet.insertRowBefore(m + 1);
+            rowPos = m + 1;
+            break;
+          }
+        }
+        break;
+      }
+    }
+    incSheet.getRange(rowPos, 2, 1, 6).setValues([[data.item, data.pic, dayNum, monthShort, yearNum, data.amount]]);
   }
   return ContentService.createTextOutput(JSON.stringify({status: 'ok'})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
@@ -738,13 +830,13 @@
           Unduh Semua CSV
         </button>
         <button onclick="askResetDefaultData()" class="min-h-[46px] px-4 rounded-2xl bg-roseclay-50 hover:bg-roseclay-100 text-roseclay-700 text-xs font-bold transition">
-          Reset Data Awal
+          Reset Cache Lokal
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: KONFIRMASI IN-APP (PENGGANTI CONFIRM/ALERT) ==================== -->
+  <!-- ==================== MODAL 4: KONFIRMASI IN-APP ==================== -->
   <div id="confirmDialog" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-xl space-y-4">
       <h4 id="confirmTitle" class="text-base font-extrabold text-stone-900">Konfirmasi</h4>
@@ -756,88 +848,144 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION WITH COPY TSV BUTTON ==================== -->
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastContainer" class="fixed top-4 inset-x-4 max-w-md mx-auto z-[70] pointer-events-none flex flex-col gap-2"></div>
 
-  <!-- Hidden textarea for safe clipboard fallback -->
   <textarea id="clipboardFallback" class="fixed -left-[9999px] top-0 opacity-0" aria-hidden="true"></textarea>
 
   <script>
     // =========================================================================
-    // 1. INITIAL DATA (SESUAI SPREADSHEET 'nikahh')
+    // 1. KONFIGURASI SPREADSHEET & DATA BASELINE TERBARU
     // =========================================================================
+    const SPREADSHEET_ID = '1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio';
+    const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1UNFTwHR74bshUYVU5K9F9AL0YAk6dZ3uTtCQBJ9Hiio/edit?gid=1096078326#gid=1096078326';
+
     const STORAGE_KEYS = {
-      TX: 'nikahh_transactions_v1',
-      SESERAHAN: 'nikahh_seserahan_v1',
-      VENDOR_SELECTED: 'nikahh_vendor_selected_v1',
-      CALC_MODE: 'nikahh_calc_mode_v1',
-      WEBHOOK_URL: 'nikahh_webhook_url_v1'
+      LOCAL_TX: 'nikahh_local_tx_v2',
+      HIDDEN_SHEET_IDS: 'nikahh_hidden_sheet_ids_v2',
+      SESERAHAN: 'nikahh_seserahan_v2',
+      VENDOR_SELECTED: 'nikahh_vendor_selected_v2',
+      CALC_MODE: 'nikahh_calc_mode_v2',
+      WEBHOOK_URL: 'nikahh_webhook_url_v2'
     };
 
-    const INITIAL_TRANSACTIONS = [
+    // Baseline Data sesuai pembaruan terbaru di Google Sheet 'nikahh'
+    const BASELINE_SHEET_TRANSACTIONS = [
+      // Income - Realisasi
       {
-        id: 'tx-init-1',
+        id: 'sheet-inc-1',
+        source: 'sheet',
         type: 'income_realisasi',
+        category: 'INCOME',
         item: 'THR Natal',
         pic: 'Aurell',
         date: '2026-12-10',
         amount: 7000000
       },
       {
-        id: 'tx-init-2',
+        id: 'sheet-inc-2',
+        source: 'sheet',
+        type: 'income_realisasi',
+        category: 'INCOME',
+        item: 'Gaji sept',
+        pic: 'Arif',
+        date: '2026-09-25',
+        amount: 1000000
+      },
+      // Income - Forecast
+      {
+        id: 'sheet-inc-3',
+        source: 'sheet',
         type: 'income_forecast',
+        category: 'FORECAST',
         item: 'TAT',
         pic: 'Arif',
         date: '2026-12-18',
         amount: 13500000
       },
+      // Pengeluaran - GEDUNG
       {
-        id: 'tx-init-3',
+        id: 'sheet-out-1',
+        source: 'sheet',
         type: 'pengeluaran',
+        category: 'GEDUNG',
+        item: 'DP Gedung',
+        pic: 'Arif',
+        date: '2026-09-25',
+        amount: 1000000
+      },
+      // Pengeluaran - SERAGAM
+      {
+        id: 'sheet-out-2',
+        source: 'sheet',
+        type: 'pengeluaran',
+        category: 'SERAGAM',
         item: 'Bahan Mama & Mba Fita',
         pic: 'Aurell',
         date: '2026-12-12',
-        amount: 1500000
+        amount: 1581000
       },
       {
-        id: 'tx-init-4',
+        id: 'sheet-out-3',
+        source: 'sheet',
         type: 'pengeluaran',
+        category: 'SERAGAM',
         item: 'Bahan Keluarga Aurell 1 set',
         pic: 'Aurell',
         date: '2026-12-12',
         amount: 1100000
+      },
+      {
+        id: 'sheet-out-4',
+        source: 'sheet',
+        type: 'pengeluaran',
+        category: 'SERAGAM',
+        item: 'Bahan keluarga Arif 1 set',
+        pic: 'Aurell',
+        date: '2026-12-13',
+        amount: 555500
+      },
+      {
+        id: 'sheet-out-5',
+        source: 'sheet',
+        type: 'pengeluaran',
+        category: 'SERAGAM',
+        item: 'Jarik 1 set',
+        pic: 'Aurell',
+        date: '2026-12-13',
+        amount: 1220000
       }
     ];
 
-    // 27 Item Seserahan (Total = Rp 24.865.000)
+    // 27 Item Seserahan lengkap dengan merk & link referensi dari sheet Seserahan (Total Rp 24.865.000)
     const INITIAL_SESERAHAN = [
-      { id: 'ses-1', name: 'Handuk Howel n CO', price: 410000, bought: false },
-      { id: 'ses-2', name: 'Sabun BBW', price: 455000, bought: false },
-      { id: 'ses-3', name: 'Handbody BBW', price: 455000, bought: false },
-      { id: 'ses-4', name: 'Body Mist BBW', price: 455000, bought: false },
-      { id: 'ses-5', name: 'Shampoo Kerastase', price: 600000, bought: false },
-      { id: 'ses-6', name: 'Cetaphil', price: 250000, bought: false },
-      { id: 'ses-7', name: 'Hadalabo', price: 50000, bought: false },
-      { id: 'ses-8', name: 'La Roche Posay Cicaplast', price: 430000, bought: false },
-      { id: 'ses-9', name: 'La Roche Posay Effaclar', price: 340000, bought: false },
-      { id: 'ses-10', name: 'G2G', price: 50000, bought: false },
-      { id: 'ses-11', name: 'Acnaway', price: 50000, bought: false },
-      { id: 'ses-12', name: 'Make Over Cushion', price: 150000, bought: false },
-      { id: 'ses-13', name: 'Eyeliner', price: 120000, bought: false },
-      { id: 'ses-14', name: 'Maybelline Mascara', price: 100000, bought: false },
-      { id: 'ses-15', name: 'ESQA Blush On', price: 200000, bought: false },
-      { id: 'ses-16', name: 'Dior Lipstick', price: 900000, bought: false },
-      { id: 'ses-17', name: 'Make Over Lip', price: 120000, bought: false },
-      { id: 'ses-18', name: 'Bedak', price: 110000, bought: false },
-      { id: 'ses-19', name: "d'Alba Setting Spray", price: 300000, bought: false },
-      { id: 'ses-20', name: 'Lazy Pajamas (2 pcs)', price: 740000, bought: false },
-      { id: 'ses-21', name: 'Pakaian Dalam', price: 0, bought: false },
-      { id: 'ses-22', name: 'Sepatu Staccato', price: 1050000, bought: false },
-      { id: 'ses-23', name: 'Tas Charles & Keith', price: 1600000, bought: false },
-      { id: 'ses-24', name: 'Alat Sholat Howel n CO', price: 730000, bought: false },
-      { id: 'ses-25', name: 'Kalung The Palace', price: 2400000, bought: false },
-      { id: 'ses-26', name: 'Gelang Semar', price: 7300000, bought: false },
-      { id: 'ses-27', name: 'Cincin Diamond & Co', price: 5500000, bought: false }
+      { id: 'ses-1', name: 'Handuk', brand: 'Howel n CO', price: 410000, bought: false, link: 'https://shopee.co.id/search?keyword=Handuk%20Howel%20and%20Co' },
+      { id: 'ses-2', name: 'Sabun', brand: 'BBW', price: 455000, bought: false, link: 'https://shopee.co.id/search?keyword=Bath%20and%20Body%20Works%20Shower%20Gel' },
+      { id: 'ses-3', name: 'Handbody', brand: 'BBW', price: 455000, bought: false, link: 'https://shopee.co.id/search?keyword=Bath%20and%20Body%20Works%20Body%20Lotion' },
+      { id: 'ses-4', name: 'Body Mist', brand: 'BBW', price: 455000, bought: false, link: 'https://shopee.co.id/search?keyword=Bath%20and%20Body%20Works%20Fine%20Fragrance%20Mist' },
+      { id: 'ses-5', name: 'Shampoo', brand: 'Kerastase', price: 600000, bought: false, link: 'https://shopee.co.id/search?keyword=Shampoo%20Kerastase' },
+      { id: 'ses-6', name: 'Sabun Muka', brand: 'Cetaphil', price: 250000, bought: false, link: 'https://shopee.co.id/search?keyword=Cetaphil%20Gentle%20Skin%20Cleanser' },
+      { id: 'ses-7', name: 'Toner', brand: 'Hadalabo', price: 50000, bought: false, link: 'https://shopee.co.id/search?keyword=Hadalabo%20Toner' },
+      { id: 'ses-8', name: 'Moisturizer', brand: 'La Roche Posay', price: 430000, bought: false, link: 'https://shopee.co.id/search?keyword=La%20Roche%20Posay%20Cicaplast' },
+      { id: 'ses-9', name: 'Obat Jerawat', brand: 'La Roche Posay', price: 340000, bought: false, link: 'https://shopee.co.id/search?keyword=La%20Roche%20Posay%20Effaclar%20Duo' },
+      { id: 'ses-10', name: 'Cleansing', brand: 'G2G', price: 50000, bought: false, link: 'https://shopee.co.id/search?keyword=Glad2Glow%20Cleansing' },
+      { id: 'ses-11', name: 'Sun Block / Screen', brand: 'Acnaway', price: 50000, bought: false, link: 'https://shopee.co.id/search?keyword=Acnaway%20Sunscreen' },
+      { id: 'ses-12', name: 'Cushion', brand: 'Make Over', price: 150000, bought: false, link: 'https://shopee.co.id/search?keyword=Make%20Over%20Powerstay%20Cushion' },
+      { id: 'ses-13', name: 'Eyeliner', brand: 'Make Over', price: 120000, bought: false, link: 'https://shopee.co.id/search?keyword=Make%20Over%20Eyeliner' },
+      { id: 'ses-14', name: 'Maskara', brand: 'Maybelline', price: 100000, bought: false, link: 'https://shopee.co.id/search?keyword=Maybelline%20Mascara' },
+      { id: 'ses-15', name: 'Blush On', brand: 'ESQA', price: 200000, bought: false, link: 'https://shopee.co.id/search?keyword=ESQA%20Blush%20On' },
+      { id: 'ses-16', name: 'Lipstick', brand: 'Dior', price: 900000, bought: false, link: 'https://shopee.co.id/search?keyword=Dior%20Lipstick' },
+      { id: 'ses-17', name: 'Lipstick', brand: 'Make Over', price: 120000, bought: false, link: 'https://shopee.co.id/search?keyword=Make%20Over%20Lipstick' },
+      { id: 'ses-18', name: 'Bedak', brand: 'Make Over', price: 110000, bought: false, link: 'https://shopee.co.id/search?keyword=Make%20Over%20Two%20Way%20Cake' },
+      { id: 'ses-19', name: 'Setting Spray', brand: "d'Alba", price: 300000, bought: false, link: 'https://shopee.co.id/search?keyword=d%27Alba%20First%20Spray%20Serum' },
+      { id: 'ses-20', name: 'Baju Tidur (2 pcs)', brand: 'Lazy Pajamas', price: 740000, bought: false, link: 'https://shopee.co.id/search?keyword=Lazy%20Pajamas' },
+      { id: 'ses-21', name: 'Pakaian Dalam', brand: '-', price: 0, bought: false, link: '' },
+      { id: 'ses-22', name: 'Sepatu', brand: 'Staccato', price: 1050000, bought: false, link: 'https://www.zalora.co.id/s/staccato' },
+      { id: 'ses-23', name: 'Tas', brand: 'Charles & Keith', price: 1600000, bought: false, link: 'https://www.zalora.co.id/s/charles-keith' },
+      { id: 'ses-24', name: 'Seperangkat Alat Sholat', brand: 'Howel n CO', price: 730000, bought: false, link: 'https://shopee.co.id/search?keyword=Mukena%20Howel%20and%20Co' },
+      { id: 'ses-25', name: 'Kalung', brand: 'The Palace', price: 2400000, bought: false, link: 'https://shopee.co.id/search?keyword=Kalung%20The%20Palace%20Jeweler' },
+      { id: 'ses-26', name: 'Gelang', brand: 'Semar Nusantara', price: 7300000, bought: false, link: 'https://shopee.co.id/search?keyword=Gelang%20Semar%20Nusantara' },
+      { id: 'ses-27', name: 'Cincin Aurell', brand: 'Diamond & Co', price: 5500000, bought: false, link: 'https://shopee.co.id/search?keyword=Cincin%20Diamond%20and%20Co' }
     ];
 
     const VENDORS_DATA = [
@@ -887,28 +1035,36 @@
     // 2. APPLICATION STATE
     // =========================================================================
     let state = {
-      transactions: [],
+      sheetTransactions: [...BASELINE_SHEET_TRANSACTIONS],
+      localTransactions: [],
+      hiddenSheetIds: [],
       seserahan: [],
+      tamuCikito: 81,
+      tamuBidadari: 88,
       selectedVendorId: 'ven-1',
-      calcMode: 'realisasi', // 'realisasi' | 'forecast'
+      calcMode: 'realisasi',
       activeTab: 'ringkasan',
       txFilter: 'all',
       seserahanFilter: 'all',
       formType: 'pengeluaran',
+      formCategory: 'GEDUNG',
       formPic: 'Aurell',
-      webhookUrl: ''
+      webhookUrl: '',
+      isLiveSynced: false
     };
 
-    const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    const MONTH_NAMES_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sept', 'Okt', 'Nov', 'Des'];
 
     // =========================================================================
     // 3. INITIALIZATION & STORAGE
     // =========================================================================
     function initApp() {
       try {
-        const savedTx = localStorage.getItem(STORAGE_KEYS.TX);
-        state.transactions = savedTx ? JSON.parse(savedTx) : [...INITIAL_TRANSACTIONS];
+        const savedLocalTx = localStorage.getItem(STORAGE_KEYS.LOCAL_TX);
+        state.localTransactions = savedLocalTx ? JSON.parse(savedLocalTx) : [];
+
+        const savedHidden = localStorage.getItem(STORAGE_KEYS.HIDDEN_SHEET_IDS);
+        state.hiddenSheetIds = savedHidden ? JSON.parse(savedHidden) : [];
 
         const savedSes = localStorage.getItem(STORAGE_KEYS.SESERAHAN);
         state.seserahan = savedSes ? JSON.parse(savedSes) : [...INITIAL_SESERAHAN];
@@ -923,34 +1079,257 @@
         if (savedWebhook) state.webhookUrl = savedWebhook;
       } catch (e) {
         console.error('Gagal memuat localStorage:', e);
-        state.transactions = [...INITIAL_TRANSACTIONS];
+        state.localTransactions = [];
         state.seserahan = [...INITIAL_SESERAHAN];
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
       }
 
       updateWebhookUI();
       setCalcMode(state.calcMode, false);
       switchTab('ringkasan');
       renderAll();
+
+      // Otomatis coba tarik data live dari Google Spreadsheet saat dibuka
+      syncFromGoogleSheets(false);
     }
 
-    function saveTransactionsToStorage() {
+    function getAllActiveTransactions() {
+      const visibleSheetTx = state.sheetTransactions.filter(tx => !state.hiddenSheetIds.includes(tx.id));
+      // Hindari duplikasi jika transaksi lokal sudah masuk ke Google Sheet (cocokkan item + nominal + pic)
+      const dedupedLocal = state.localTransactions.filter(ltx => {
+        const alreadyInSheet = visibleSheetTx.some(stx =>
+          stx.item.trim().toLowerCase() === ltx.item.trim().toLowerCase() &&
+          Number(stx.amount) === Number(ltx.amount) &&
+          stx.pic.trim().toLowerCase() === ltx.pic.trim().toLowerCase()
+        );
+        return !alreadyInSheet;
+      });
+      return [...dedupedLocal, ...visibleSheetTx];
+    }
+
+    function saveLocalState() {
       try {
-        localStorage.setItem(STORAGE_KEYS.TX, JSON.stringify(state.transactions));
-      } catch (e) {
-        console.error('Gagal menyimpan transaksi:', e);
-      }
+        localStorage.setItem(STORAGE_KEYS.LOCAL_TX, JSON.stringify(state.localTransactions));
+        localStorage.setItem(STORAGE_KEYS.HIDDEN_SHEET_IDS, JSON.stringify(state.hiddenSheetIds));
+      } catch (e) {}
     }
 
     function saveSeserahanToStorage() {
       try {
         localStorage.setItem(STORAGE_KEYS.SESERAHAN, JSON.stringify(state.seserahan));
-      } catch (e) {
-        console.error('Gagal menyimpan seserahan:', e);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. LIVE GOOGLE SHEETS JSONP READER (CORS-FREE UNTUK HP & BROWSER)
+    // =========================================================================
+    function fetchSheetViaJSONP(sheetName) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'gvizCb_' + sheetName.replace(/[^a-zA-Z0-9]/g, '') + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Timeout membaca tab ' + sheetName));
+        }, 7000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = function (response) {
+          cleanup();
+          if (!response || response.status === 'error' || !response.table) {
+            reject(new Error('Tab tidak dapat diakses publik'));
+            return;
+          }
+          resolve(response.table);
+        };
+
+        const encodedSheet = encodeURIComponent(sheetName);
+        script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${cbName}&sheet=${encodedSheet}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('Gagal memuat script Google Visualization'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    function monthNameToNumber(mStr) {
+      if (!mStr) return 12;
+      const clean = String(mStr).trim().toLowerCase();
+      const map = {
+        jan: 1, januari: 1,
+        feb: 2, februari: 2,
+        mar: 3, maret: 3,
+        apr: 4, april: 4,
+        mei: 5, may: 5,
+        jun: 6, juni: 6,
+        jul: 7, juli: 7,
+        agu: 8, agt: 8, agustus: 8, aug: 8,
+        sep: 9, sept: 9, september: 9,
+        okt: 10, oct: 10, oktober: 10,
+        nov: 11, november: 11,
+        des: 12, dec: 12, desember: 12
+      };
+      return map[clean] || 12;
+    }
+
+    function parseGvizCells(row) {
+      if (!row || !row.c) return [];
+      return row.c.map(cell => {
+        if (!cell) return '';
+        if (typeof cell.v === 'number') return cell.v;
+        if (cell.f) return String(cell.f).trim();
+        return cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : '';
+      });
+    }
+
+    async function syncFromGoogleSheets(manualTrigger = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin-fast');
+
+      try {
+        const [incomeTable, outcomeTable] = await Promise.all([
+          fetchSheetViaJSONP('Income'),
+          fetchSheetViaJSONP('Pengeluaran')
+        ]);
+
+        const parsedTransactions = [];
+
+        // 1. Parse Sheet Income
+        let currentIncomeType = 'income_realisasi';
+        incomeTable.rows.forEach((r, idx) => {
+          const vals = parseGvizCells(r);
+          // Cari kolom teks utama & nominal
+          const colB = String(vals[1] || '').trim();
+          const colLower = colB.toLowerCase();
+
+          if (colLower === 'realisasi') {
+            currentIncomeType = 'income_realisasi';
+            return;
+          }
+          if (colLower === 'forecast') {
+            currentIncomeType = 'income_forecast';
+            return;
+          }
+          if (!colB || colLower === 'item' || colLower.includes('total')) return;
+
+          const pic = String(vals[2] || 'Aurell').trim() || 'Aurell';
+          const day = parseInt(vals[3], 10) || 1;
+          const monthNum = monthNameToNumber(vals[4]);
+          const year = parseInt(vals[5], 10) || 2026;
+          const amount = typeof vals[6] === 'number' ? vals[6] : parseFormattedNumber(vals[6]);
+
+          if (amount > 0) {
+            const isoDate = `${year}-${String(monthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            parsedTransactions.push({
+              id: `live-inc-${idx}`,
+              source: 'sheet',
+              type: currentIncomeType,
+              category: currentIncomeType === 'income_forecast' ? 'FORECAST' : 'INCOME',
+              item: colB,
+              pic,
+              date: isoDate,
+              amount
+            });
+          }
+        });
+
+        // 2. Parse Sheet Pengeluaran (dengan Kategori GEDUNG, SERAGAM, dll)
+        let currentExpenseCat = 'UMUM';
+        outcomeTable.rows.forEach((r, idx) => {
+          const vals = parseGvizCells(r);
+          const colB = String(vals[1] || '').trim();
+          const colLower = colB.toLowerCase();
+
+          if (!colB || colLower === 'item' || colLower.includes('subtotal') || colLower.includes('total')) return;
+
+          const amountColG = typeof vals[6] === 'number' ? vals[6] : parseFormattedNumber(vals[6]);
+          const pic = String(vals[2] || '').trim();
+
+          // Jika baris header kategori (misal: GEDUNG, SERAGAM) tanpa nominal di kolom G
+          if (amountColG <= 0 && !pic) {
+            currentExpenseCat = colB.toUpperCase();
+            return;
+          }
+
+          if (amountColG > 0) {
+            const day = parseInt(vals[3], 10) || 1;
+            const monthNum = monthNameToNumber(vals[4]);
+            const year = parseInt(vals[5], 10) || 2026;
+            const isoDate = `${year}-${String(monthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+            parsedTransactions.push({
+              id: `live-out-${idx}`,
+              source: 'sheet',
+              type: 'pengeluaran',
+              category: currentExpenseCat,
+              item: colB,
+              pic: pic || 'Aurell',
+              date: isoDate,
+              amount: amountColG
+            });
+          }
+        });
+
+        if (parsedTransactions.length > 0) {
+          state.sheetTransactions = parsedTransactions;
+          state.isLiveSynced = true;
+          updateLiveStatusUI(true);
+          renderAll();
+          if (manualTrigger) {
+            showToast('Berhasil sinkronisasi live dari Google Sheet nikahh!');
+          }
+        }
+      } catch (err) {
+        // Fallback halus ke data baseline terbaru yang sudah diperbarui
+        state.isLiveSynced = false;
+        updateLiveStatusUI(false);
+        if (manualTrigger) {
+          showToast('Menggunakan data terbaru tersimpan (Aktifkan akses Viewer di Sheet untuk live read).');
+        }
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin-fast');
+      }
+    }
+
+    function updateLiveStatusUI(isLive) {
+      const pill = document.getElementById('liveStatusPill');
+      const dot = document.getElementById('liveStatusDot');
+      const txt = document.getElementById('liveStatusText');
+      const modalBadge = document.getElementById('modalLiveReadBadge');
+      const lastUpd = document.getElementById('lastUpdateText');
+
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      if (lastUpd) lastUpd.textContent = isLive ? `Live ${nowTime}` : 'Tersinkron';
+
+      if (isLive) {
+        pill.className = 'cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-sage-50 border border-sage-200 text-[10px] font-bold text-sage-700 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-sage-600 animate-pulse';
+        txt.textContent = 'Live Google Sheets';
+        if (modalBadge) {
+          modalBadge.textContent = 'Terhubung Live';
+          modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage-600 text-white';
+        }
+      } else {
+        pill.className = 'cursor-pointer inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-bold text-amber-800 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+        txt.textContent = 'Data Terkini (Siap Offline)';
+        if (modalBadge) {
+          modalBadge.textContent = 'Data Terbaru Tersimpan';
+          modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        }
       }
     }
 
     // =========================================================================
-    // 4. FORMATTING HELPERS
+    // 5. FORMATTING HELPERS
     // =========================================================================
     function formatRupiah(num) {
       const n = Number(num) || 0;
@@ -963,7 +1342,7 @@
       const abs = Math.abs(n);
       const sign = n < 0 ? '-' : '';
       if (abs >= 1000000) {
-        const jt = (abs / 1000000).toFixed(1).replace(/\.0$/, '').replace('.', ',');
+        const jt = (abs / 1000000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
         return `${sign}Rp ${jt}jt`;
       }
       if (abs >= 1000) {
@@ -1017,7 +1396,7 @@
     }
 
     // =========================================================================
-    // 5. NAVIGATION & MODE SWITCHING
+    // 6. NAVIGATION & MODE SWITCHING
     // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
@@ -1053,11 +1432,11 @@
       const btnFore = document.getElementById('btnModeForecast');
 
       if (mode === 'realisasi') {
-        btnReal.className = 'min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-sage-700 shadow-sm';
-        btnFore.className = 'min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-600 hover:text-stone-900';
+        btnReal.className = 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-sage-700 shadow-sm';
+        btnFore.className = 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-600 hover:text-stone-900';
       } else {
-        btnFore.className = 'min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-goldwarm-600 shadow-sm';
-        btnReal.className = 'min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-600 hover:text-stone-900';
+        btnFore.className = 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white text-goldwarm-600 shadow-sm';
+        btnReal.className = 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-stone-600 hover:text-stone-900';
       }
 
       if (shouldRender) {
@@ -1066,18 +1445,30 @@
     }
 
     // =========================================================================
-    // 6. CORE CALCULATIONS & RENDERING
+    // 7. CORE CALCULATIONS & RENDERING
     // =========================================================================
     function renderAll() {
-      renderKPIs();
-      renderRecentTransactions();
-      renderTransactions();
-      renderBalanceTab();
+      const allTx = getAllActiveTransactions();
+      renderKPIs(allTx);
+      renderCategoryBreakdown(allTx);
+      renderRecentTransactions(allTx);
+      renderTransactions(allTx);
+      renderBalanceTab(allTx);
       renderSeserahanTab();
       renderVendorTab();
+
+      // Tampilkan tombol bersihkan draft lokal jika ada input HP yang belum di-reset
+      const clearBtn = document.getElementById('btnClearLocalDrafts');
+      if (clearBtn) {
+        if (state.localTransactions.length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
     }
 
-    function renderKPIs() {
+    function renderKPIs(allTx) {
       let realisasiIncome = 0;
       let forecastIncome = 0;
       let totalOutcome = 0;
@@ -1088,7 +1479,7 @@
       let arifIncome = 0;
       let arifOutcome = 0;
 
-      state.transactions.forEach(tx => {
+      allTx.forEach(tx => {
         const amt = Number(tx.amount) || 0;
         const picLower = (tx.pic || '').trim().toLowerCase();
 
@@ -1127,27 +1518,57 @@
       document.getElementById('kpiTotalOutcome').textContent = formatRupiah(totalOutcome);
       document.getElementById('kpiOutcomeCount').textContent = `${outcomeCount} transaksi tercatat`;
 
-      // PIC Cards
       document.getElementById('picAurellIncome').textContent = formatRupiah(aurellIncome);
       document.getElementById('picAurellOutcome').textContent = formatRupiah(aurellOutcome);
       document.getElementById('picArifIncome').textContent = formatRupiah(arifIncome);
       document.getElementById('picArifOutcome').textContent = formatRupiah(arifOutcome);
     }
 
-    function getTxBadgeHTML(type) {
-      if (type === 'income_realisasi') {
-        return `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-bold">Income</span>`;
+    function renderCategoryBreakdown(allTx) {
+      const container = document.getElementById('categoryBreakdownContainer');
+      if (!container) return;
+
+      const catTotals = {};
+      allTx.filter(tx => tx.type === 'pengeluaran').forEach(tx => {
+        const cat = (tx.category || 'LAINNYA').toUpperCase();
+        if (!catTotals[cat]) catTotals[cat] = { count: 0, sum: 0 };
+        catTotals[cat].count += 1;
+        catTotals[cat].sum += Number(tx.amount) || 0;
+      });
+
+      const entries = Object.entries(catTotals);
+      if (entries.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-xs text-stone-400">Belum ada pengeluaran tercatat.</p>`;
+        return;
       }
-      if (type === 'income_forecast') {
-        return `<span class="px-2 py-0.5 rounded-md bg-goldwarm-50 text-goldwarm-600 text-[10px] font-bold">Forecast</span>`;
-      }
-      return `<span class="px-2 py-0.5 rounded-md bg-roseclay-50 text-roseclay-700 text-[10px] font-bold">Outcome</span>`;
+
+      container.innerHTML = entries.map(([cat, info]) => `
+        <div onclick="switchTab('transaksi'); setTxFilter('${escapeHTML(cat)}');"
+             class="cursor-pointer p-3 rounded-2xl bg-cream-50 hover:bg-cream-100 border border-cream-200/80 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-roseclay-700 truncate">${escapeHTML(cat)}</span>
+            <span class="text-[10px] font-semibold text-stone-400">${info.count}x</span>
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-stone-900 mt-1">${formatRupiah(info.sum)}</p>
+        </div>
+      `).join('');
     }
 
-    function renderRecentTransactions() {
+    function getTxBadgeHTML(tx) {
+      if (tx.type === 'income_realisasi') {
+        return `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-bold">Income</span>`;
+      }
+      if (tx.type === 'income_forecast') {
+        return `<span class="px-2 py-0.5 rounded-md bg-goldwarm-50 text-goldwarm-600 text-[10px] font-bold">Forecast</span>`;
+      }
+      const catLabel = tx.category ? ` • ${escapeHTML(tx.category)}` : '';
+      return `<span class="px-2 py-0.5 rounded-md bg-roseclay-50 text-roseclay-700 text-[10px] font-bold">Outcome${catLabel}</span>`;
+    }
+
+    function renderRecentTransactions(allTx) {
       const container = document.getElementById('recentTransactionsList');
-      const sorted = [...state.transactions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      const recent = sorted.slice(0, 4);
+      const sorted = [...allTx].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const recent = sorted.slice(0, 5);
 
       if (recent.length === 0) {
         container.innerHTML = `<p class="py-6 text-center text-xs text-stone-400">Belum ada transaksi tercatat.</p>`;
@@ -1164,7 +1585,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <p class="text-sm font-bold text-stone-800 truncate">${escapeHTML(tx.item)}</p>
-                ${getTxBadgeHTML(tx.type)}
+                ${getTxBadgeHTML(tx)}
               </div>
               <p class="text-[11px] text-stone-400 mt-0.5">${escapeHTML(tx.pic)} • ${formatDisplayDate(tx.date)}</p>
             </div>
@@ -1177,24 +1598,25 @@
     }
 
     // =========================================================================
-    // 7. TAB TRANSAKSI (FILTER, SEARCH, EDIT, DELETE, COPY TSV)
+    // 8. TAB TRANSAKSI (FILTER, SEARCH, EDIT, DELETE, COPY TSV)
     // =========================================================================
     function setTxFilter(filter) {
       state.txFilter = filter;
-      renderTransactions();
+      renderTransactions(getAllActiveTransactions());
     }
 
-    function renderTransactions() {
-      // Update chip styles
+    function renderTransactions(allTxInput) {
+      const allTx = allTxInput || getAllActiveTransactions();
+
       document.querySelectorAll('.tx-filter-chip').forEach(btn => {
         const active = btn.dataset.filter === state.txFilter;
         btn.className = active
-          ? 'tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition bg-sage-600 text-white shadow-sm'
-          : 'tx-filter-chip shrink-0 min-h-[38px] px-3.5 rounded-full text-xs font-bold transition bg-cream-100 text-stone-600 hover:bg-cream-200';
+          ? 'tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition bg-sage-600 text-white shadow-sm'
+          : 'tx-filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full text-xs font-bold transition bg-cream-100 text-stone-600 hover:bg-cream-200';
       });
 
       const query = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase();
-      const sorted = [...state.transactions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const sorted = [...allTx].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       const filtered = sorted.filter(tx => {
         if (state.txFilter === 'pengeluaran' && tx.type !== 'pengeluaran') return false;
@@ -1202,9 +1624,12 @@
         if (state.txFilter === 'income_forecast' && tx.type !== 'income_forecast') return false;
         if (state.txFilter === 'Aurell' && (tx.pic || '').toLowerCase() !== 'aurell') return false;
         if (state.txFilter === 'Arif' && (tx.pic || '').toLowerCase() !== 'arif') return false;
+        if (['GEDUNG', 'SERAGAM', 'SESERAHAN', 'CATERING', 'DEKOR & MUA', 'LAINNYA'].includes(state.txFilter)) {
+          if ((tx.category || '').toUpperCase() !== state.txFilter) return false;
+        }
 
         if (query) {
-          const hay = `${tx.item} ${tx.pic} ${tx.date}`.toLowerCase();
+          const hay = `${tx.item} ${tx.pic} ${tx.date} ${tx.category || ''}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -1229,13 +1654,17 @@
         const isOut = tx.type === 'pengeluaran';
         const amountColor = isOut ? 'text-roseclay-600' : (tx.type === 'income_forecast' ? 'text-goldwarm-600' : 'text-sage-600');
         const sign = isOut ? '-' : '+';
+        const localBadge = tx.source === 'local'
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold">HP</span>`
+          : '';
 
         return `
           <div class="bg-white rounded-2xl p-4 border border-cream-200/80 shadow-soft flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                ${getTxBadgeHTML(tx.type)}
+                ${getTxBadgeHTML(tx)}
                 <span class="px-2 py-0.5 rounded-md bg-cream-100 text-stone-600 text-[10px] font-bold">${escapeHTML(tx.pic)}</span>
+                ${localBadge}
                 <span class="text-[11px] text-stone-400">${formatDisplayDate(tx.date)}</span>
               </div>
               <p class="text-sm font-bold text-stone-900 leading-snug">${escapeHTML(tx.item)}</p>
@@ -1264,17 +1693,17 @@
     }
 
     // =========================================================================
-    // 8. TAB BALANCE (REKAP BULANAN & GRAFIK SVG)
+    // 9. TAB BALANCE (REKAP BULANAN & GRAFIK SVG)
     // =========================================================================
-    function renderBalanceTab() {
+    function renderBalanceTab(allTxInput) {
+      const allTx = allTxInput || getAllActiveTransactions();
       const badgeEl = document.getElementById('balanceBadgeMode');
       if (badgeEl) {
         badgeEl.textContent = state.calcMode === 'forecast' ? 'Realisasi + Forecast' : 'Realisasi Saja';
       }
 
-      // Group by YYYY-MM
       const monthMap = {};
-      state.transactions.forEach(tx => {
+      allTx.forEach(tx => {
         const { key, label, short } = getMonthKeyAndLabel(tx.date);
         if (!monthMap[key]) {
           monthMap[key] = { key, label, short, income: 0, outcome: 0 };
@@ -1289,13 +1718,12 @@
         }
       });
 
-      // Ensure at least Des 2026, Jan 2027, Feb 2027 appear for clarity
-      const defaultMonths = [
-        { key: '2026-12', label: 'Des 2026', short: 'Des' },
-        { key: '2027-01', label: 'Jan 2027', short: 'Jan' },
-        { key: '2027-02', label: 'Feb 2027', short: 'Feb' }
+      // Pastikan Sept 2026 & Des 2026 selalu tampil rapi seperti di sheet Balance
+      const baselineMonths = [
+        { key: '2026-09', label: 'Sept 2026', short: 'Sept' },
+        { key: '2026-12', label: 'Des 2026', short: 'Des' }
       ];
-      defaultMonths.forEach(dm => {
+      baselineMonths.forEach(dm => {
         if (!monthMap[dm.key]) {
           monthMap[dm.key] = { ...dm, income: 0, outcome: 0 };
         }
@@ -1341,7 +1769,7 @@
       const container = document.getElementById('balanceChartContainer');
       const maxVal = Math.max(1000000, ...rows.map(r => Math.max(r.income, r.outcome)));
       const chartHeight = 140;
-      const colWidth = 76;
+      const colWidth = 86;
       const svgWidth = Math.max(300, rows.length * colWidth + 24);
 
       const barsSVG = rows.map((r, idx) => {
@@ -1352,11 +1780,8 @@
 
         return `
           <g>
-            <!-- Income Bar -->
             <rect x="${xCenter - 16}" y="${yBase - incH}" width="14" height="${Math.max(2, incH)}" rx="4" fill="#1E6B52" />
-            <!-- Outcome Bar -->
             <rect x="${xCenter + 2}" y="${yBase - outH}" width="14" height="${Math.max(2, outH)}" rx="4" fill="#D66861" />
-            <!-- Month Label -->
             <text x="${xCenter}" y="${chartHeight - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#57534E">${r.short}</text>
           </g>
         `;
@@ -1371,7 +1796,7 @@
     }
 
     // =========================================================================
-    // 9. TAB SESERAHAN (27 ITEMS INTERACTIVE CHECKLIST)
+    // 10. TAB SESERAHAN (27 ITEMS INTERACTIVE CHECKLIST + LINK TOKO)
     // =========================================================================
     function setSeserahanFilter(filter) {
       state.seserahanFilter = filter;
@@ -1388,20 +1813,17 @@
       const boughtSum = boughtItems.reduce((acc, i) => acc + (Number(i.price) || 0), 0);
       const remainSum = Math.max(0, totalBudget - boughtSum);
 
-      // Update Home Ringkasan mini widget
       const homeSub = document.getElementById('homeSeserahanSubtitle');
       const homeBar = document.getElementById('homeSeserahanBar');
       if (homeSub) homeSub.textContent = `${boughtCount} dari ${totalItems} item dibeli • Total ${formatRupiah(totalBudget)}`;
       if (homeBar) homeBar.style.width = `${pct}%`;
 
-      // Update Seserahan Tab Header
       document.getElementById('seserahanProgressText').textContent = `${boughtCount} / ${totalItems} Item Selesai (${pct}%)`;
       document.getElementById('seserahanTotalBudget').textContent = `Total: ${formatRupiah(totalBudget)}`;
       document.getElementById('seserahanProgressBar').style.width = `${pct}%`;
       document.getElementById('seserahanBoughtSum').textContent = formatRupiah(boughtSum);
       document.getElementById('seserahanRemainSum').textContent = formatRupiah(remainSum);
 
-      // Filter buttons
       document.querySelectorAll('.seserahan-filter-btn').forEach(btn => {
         const f = btn.dataset.sfilter;
         if (f === 'all') btn.textContent = `Semua (${totalItems})`;
@@ -1427,24 +1849,36 @@
         const checkedAttr = item.bought ? 'checked' : '';
         const textStyle = item.bought ? 'line-through text-stone-400' : 'text-stone-800';
         const cardBg = item.bought ? 'bg-sage-50/40 border-sage-100' : 'bg-white border-cream-200/80';
+        const brandBadge = item.brand && item.brand !== '-'
+          ? `<span class="text-[11px] font-medium text-stone-400">(${escapeHTML(item.brand)})</span>`
+          : '';
+        const linkBtn = item.link
+          ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"
+                class="shrink-0 min-h-[36px] px-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 text-[10px] font-bold inline-flex items-center gap-1 transition">
+               <span>Link</span>
+             </a>`
+          : '';
 
         return `
-          <div class="${cardBg} rounded-2xl p-3.5 border shadow-soft flex items-center justify-between gap-3 transition">
+          <div class="${cardBg} rounded-2xl p-3.5 border shadow-soft flex items-center justify-between gap-2.5 transition">
             <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer select-none">
               <input type="checkbox" ${checkedAttr} onchange="toggleSeserahanItem('${item.id}')"
                      class="custom-check w-6 h-6 rounded-lg border-2 border-cream-300 text-sage-600 focus:ring-sage-500 shrink-0 cursor-pointer" />
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold ${textStyle} truncate">${escapeHTML(item.name)}</p>
+                <p class="text-sm font-bold ${textStyle} truncate">${escapeHTML(item.name)} ${brandBadge}</p>
                 <p class="text-xs font-semibold ${item.bought ? 'text-sage-600' : 'text-stone-500'} mt-0.5">
                   ${item.price > 0 ? formatRupiah(item.price) : 'Rp 0 (Menyusul)'}
                 </p>
               </div>
             </label>
 
-            <button onclick="recordSeserahanAsExpense('${item.id}')"
-                    class="shrink-0 min-h-[38px] px-3 rounded-xl bg-roseclay-50 hover:bg-roseclay-100 active:scale-95 text-roseclay-700 text-[11px] font-bold transition">
-              Catat Kas
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${linkBtn}
+              <button onclick="recordSeserahanAsExpense('${item.id}')"
+                      class="shrink-0 min-h-[36px] px-2.5 rounded-xl bg-roseclay-50 hover:bg-roseclay-100 active:scale-95 text-roseclay-700 text-[10px] font-bold transition">
+                Catat Kas
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -1465,14 +1899,14 @@
       const target = state.seserahan.find(i => i.id === id);
       if (!target) return;
 
-      // Mark as bought automatically
       target.bought = true;
       saveSeserahanToStorage();
       renderSeserahanTab();
 
-      // Open Quick-Add modal pre-filled
       openQuickAdd('pengeluaran');
-      document.getElementById('txItemInput').value = `Seserahan: ${target.name}`;
+      selectCategory('SESERAHAN');
+      const brandPart = target.brand && target.brand !== '-' ? ` (${target.brand})` : '';
+      document.getElementById('txItemInput').value = `Seserahan: ${target.name}${brandPart}`;
       if (target.price > 0) {
         document.getElementById('txAmountInput').value = target.price.toLocaleString('id-ID');
       }
@@ -1480,6 +1914,7 @@
 
     function openAddSeserahanModal() {
       document.getElementById('newSeserahanName').value = '';
+      document.getElementById('newSeserahanBrand').value = '';
       document.getElementById('newSeserahanPrice').value = '';
       document.getElementById('addSeserahanModal').classList.remove('sheet-hidden');
     }
@@ -1491,14 +1926,17 @@
     function handleAddSeserahan(e) {
       e.preventDefault();
       const name = document.getElementById('newSeserahanName').value.trim();
+      const brand = document.getElementById('newSeserahanBrand').value.trim() || '-';
       const price = parseFormattedNumber(document.getElementById('newSeserahanPrice').value);
       if (!name) return;
 
       state.seserahan.push({
         id: 'ses-' + Date.now(),
         name,
+        brand,
         price,
-        bought: false
+        bought: false,
+        link: ''
       });
       saveSeserahanToStorage();
       renderSeserahanTab();
@@ -1507,7 +1945,7 @@
     }
 
     // =========================================================================
-    // 10. TAB VENDOR & TAMU
+    // 11. TAB VENDOR & TAMU
     // =========================================================================
     function selectVendorCandidate(vendorId) {
       state.selectedVendorId = vendorId;
@@ -1569,7 +2007,7 @@
     }
 
     // =========================================================================
-    // 11. ONE-THUMB QUICK ADD BOTTOM SHEET HANDLERS
+    // 12. ONE-THUMB QUICK ADD BOTTOM SHEET HANDLERS
     // =========================================================================
     function openQuickAdd(defaultType = 'pengeluaran') {
       document.getElementById('editTxId').value = '';
@@ -1581,6 +2019,7 @@
       document.getElementById('customPicInput').value = '';
 
       selectTxType(defaultType);
+      selectCategory('GEDUNG');
       selectPic('Aurell');
 
       const modal = document.getElementById('quickAddModal');
@@ -1593,6 +2032,15 @@
 
     function selectTxType(type) {
       state.formType = type;
+      const catWrap = document.getElementById('categorySelectorWrap');
+      if (catWrap) {
+        if (type === 'pengeluaran') {
+          catWrap.classList.remove('hidden');
+        } else {
+          catWrap.classList.add('hidden');
+        }
+      }
+
       document.querySelectorAll('.tx-type-btn').forEach(btn => {
         const isCurrent = btn.dataset.type === type;
         if (!isCurrent) {
@@ -1606,6 +2054,16 @@
         } else {
           btn.className = 'tx-type-btn min-h-[44px] px-2 rounded-2xl border-2 border-goldwarm-500 bg-goldwarm-50 text-goldwarm-600 text-xs font-extrabold transition';
         }
+      });
+    }
+
+    function selectCategory(cat) {
+      state.formCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border-2 border-roseclay-600 bg-roseclay-50 text-roseclay-700 text-xs font-extrabold transition'
+          : 'cat-btn shrink-0 min-h-[38px] px-3 rounded-xl border border-cream-200 bg-cream-50 text-stone-600 text-xs font-bold transition';
       });
     }
 
@@ -1637,8 +2095,11 @@
       document.getElementById('txAmountInput').value = '';
     }
 
-    function fillItemSuggestion(text) {
+    function fillItemSuggestion(text, catIfAny) {
       document.getElementById('txItemInput').value = text;
+      if (catIfAny && state.formType === 'pengeluaran') {
+        selectCategory(catIfAny);
+      }
     }
 
     function handleSaveTransaction(e) {
@@ -1660,8 +2121,10 @@
       }
 
       const txPayload = {
-        id: editId || ('tx-' + Date.now()),
+        id: editId && editId.startsWith('local-') ? editId : ('local-' + Date.now()),
+        source: 'local',
         type: state.formType,
+        category: state.formType === 'pengeluaran' ? state.formCategory : (state.formType === 'income_forecast' ? 'FORECAST' : 'INCOME'),
         item,
         pic,
         date,
@@ -1669,32 +2132,39 @@
       };
 
       if (editId) {
-        const idx = state.transactions.findIndex(t => t.id === editId);
-        if (idx !== -1) state.transactions[idx] = txPayload;
+        if (editId.startsWith('local-')) {
+          const idx = state.localTransactions.findIndex(t => t.id === editId);
+          if (idx !== -1) state.localTransactions[idx] = txPayload;
+        } else {
+          // Mengedit item bawaan sheet secara lokal -> sembunyikan versi lama & simpan versi baru
+          if (!state.hiddenSheetIds.includes(editId)) {
+            state.hiddenSheetIds.push(editId);
+          }
+          state.localTransactions.unshift(txPayload);
+        }
       } else {
-        state.transactions.unshift(txPayload);
+        state.localTransactions.unshift(txPayload);
       }
 
-      saveTransactionsToStorage();
+      saveLocalState();
       renderAll();
       closeQuickAdd();
 
-      // Send to Google Apps Script Webhook if configured
       if (!editId && state.webhookUrl) {
         pushToGoogleSheetsWebhook(txPayload);
       }
 
-      // Show Toast with "Salin Baris untuk Google Sheets" button
       const tsvRow = buildSheetsTSVRow(txPayload);
       showToast(
         editId ? 'Transaksi berhasil diperbarui!' : `Tersimpan: ${item} (${formatRupiah(amount)})`,
-        'Salin Baris untuk Google Sheets',
-        () => copyTextToClipboard(tsvRow, 'Baris TSV disalin! Tempel langsung di Google Sheets.')
+        'Salin Baris untuk Sheet',
+        () => copyTextToClipboard(tsvRow, 'Baris TSV disalin! Tempel langsung di Google Sheet nikahh.')
       );
     }
 
     function editTransaction(id) {
-      const tx = state.transactions.find(t => t.id === id);
+      const allTx = getAllActiveTransactions();
+      const tx = allTx.find(t => t.id === id);
       if (!tx) return;
 
       document.getElementById('editTxId').value = tx.id;
@@ -1704,6 +2174,9 @@
       document.getElementById('txDateInput').value = tx.date;
 
       selectTxType(tx.type);
+      if (tx.type === 'pengeluaran' && tx.category) {
+        selectCategory(tx.category.toUpperCase());
+      }
       if (tx.pic === 'Aurell' || tx.pic === 'Arif') {
         selectPic(tx.pic);
       } else {
@@ -1715,36 +2188,61 @@
     }
 
     function askDeleteTransaction(id) {
-      const tx = state.transactions.find(t => t.id === id);
+      const allTx = getAllActiveTransactions();
+      const tx = allTx.find(t => t.id === id);
       if (!tx) return;
 
       openConfirmDialog(
         'Hapus Transaksi?',
         `Yakin ingin menghapus "${tx.item}" senilai ${formatRupiah(tx.amount)}?`,
         () => {
-          state.transactions = state.transactions.filter(t => t.id !== id);
-          saveTransactionsToStorage();
+          if (id.startsWith('local-')) {
+            state.localTransactions = state.localTransactions.filter(t => t.id !== id);
+          } else {
+            if (!state.hiddenSheetIds.includes(id)) {
+              state.hiddenSheetIds.push(id);
+            }
+          }
+          saveLocalState();
           renderAll();
           showToast('Transaksi dihapus.');
         }
       );
     }
 
+    function askClearLocalTransactions() {
+      openConfirmDialog(
+        'Bersihkan Draft Lokal HP?',
+        'Gunakan ini jika semua transaksi yang Anda catat di HP sudah Anda salin/input ke Google Sheet nikahh.',
+        () => {
+          state.localTransactions = [];
+          state.hiddenSheetIds = [];
+          saveLocalState();
+          renderAll();
+          syncFromGoogleSheets(true);
+        }
+      );
+    }
+
     // =========================================================================
-    // 12. GOOGLE SHEETS TSV COPY, CSV EXPORT & APPS SCRIPT SYNC
+    // 13. GOOGLE SHEETS TSV COPY, CSV EXPORT & APPS SCRIPT SYNC
     // =========================================================================
     function buildSheetsTSVRow(tx) {
-      const { short } = getMonthKeyAndLabel(tx.date);
-      const formattedDate = formatDisplayDate(tx.date);
-      // Format kolom sesuai struktur sheet nikahh: Item | Dari/PIC | Tanggal | Bulan | Nominal
-      return `${tx.item}\t${tx.pic}\t${formattedDate}\t${short}\t${tx.amount}`;
+      // Kolom B s/d G di sheet nikahh: Item | Dari | Tanggal (angka) | Month | Tahun | Nominal
+      const parts = (tx.date || getTodayISO()).split('-');
+      const year = parts[0] || '2026';
+      const monthIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+      const day = parseInt(parts[2], 10) || 1;
+      const monthShort = MONTH_NAMES_SHORT[monthIdx];
+      return `${tx.item}\t${tx.pic}\t${day}\t${monthShort}\t${year}\t${tx.amount}`;
     }
 
     function copySingleTxTSV(id) {
-      const tx = state.transactions.find(t => t.id === id);
+      const allTx = getAllActiveTransactions();
+      const tx = allTx.find(t => t.id === id);
       if (!tx) return;
       const tsv = buildSheetsTSVRow(tx);
-      copyTextToClipboard(tsv, 'Baris siap tempel ke Google Sheets!');
+      copyTextToClipboard(tsv, 'Baris siap tempel ke kolom B-G Google Sheets!');
     }
 
     function copyTextToClipboard(text, successMsg = 'Berhasil disalin!') {
@@ -1756,18 +2254,18 @@
         document.execCommand('copy');
         showToast(successMsg);
       } catch (err) {
-        console.error('Copy gagal:', err);
         showToast('Gagal menyalin otomatis. Silakan salin manual.');
       }
     }
 
     function exportCSV() {
-      const headers = ['ID', 'Jenis', 'Item', 'PIC', 'Tanggal', 'Bulan', 'Nominal'];
-      const rows = state.transactions.map(tx => {
+      const allTx = getAllActiveTransactions();
+      const headers = ['Jenis', 'Kategori', 'Item', 'PIC', 'Tanggal', 'Bulan', 'Nominal'];
+      const rows = allTx.map(tx => {
         const { short } = getMonthKeyAndLabel(tx.date);
         return [
-          tx.id,
           tx.type,
+          `"${(tx.category || '').replace(/"/g, '""')}"`,
           `"${(tx.item || '').replace(/"/g, '""')}"`,
           `"${(tx.pic || '').replace(/"/g, '""')}"`,
           tx.date,
@@ -1780,7 +2278,7 @@
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement('a');
       link.setAttribute('href', encodedUri);
-      link.setAttribute('download', `wedding_budget_aurell_arif_${getTodayISO()}.csv`);
+      link.setAttribute('download', `nikahh_aurell_arif_${getTodayISO()}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1803,7 +2301,7 @@
         localStorage.setItem(STORAGE_KEYS.WEBHOOK_URL, url);
       } catch (e) {}
       updateWebhookUI();
-      showToast(url ? 'URL Auto-Sync Google Sheets disimpan!' : 'URL Auto-Sync dinonaktifkan.');
+      showToast(url ? 'URL Auto-Write Google Sheets aktif!' : 'URL Auto-Write dinonaktifkan.');
     }
 
     function updateWebhookUI() {
@@ -1834,29 +2332,29 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(tx)
         });
-      } catch (e) {
-        console.error('Webhook sync error:', e);
-      }
+      } catch (e) {}
     }
 
     function askResetDefaultData() {
       closeSettingsModal();
       openConfirmDialog(
-        'Reset ke Data Awal?',
-        'Semua perubahan transaksi dan checklist seserahan di browser ini akan dikembalikan ke data awal spreadsheet.',
+        'Reset Cache Lokal?',
+        'Menghapus draft lokal dan mengembalikan data ke kondisi terbaru Google Sheet nikahh.',
         () => {
-          state.transactions = [...INITIAL_TRANSACTIONS];
+          state.localTransactions = [];
+          state.hiddenSheetIds = [];
+          state.sheetTransactions = [...BASELINE_SHEET_TRANSACTIONS];
           state.seserahan = [...INITIAL_SESERAHAN];
-          saveTransactionsToStorage();
+          saveLocalState();
           saveSeserahanToStorage();
           renderAll();
-          showToast('Data dikembalikan ke pengaturan awal.');
+          syncFromGoogleSheets(true);
         }
       );
     }
 
     // =========================================================================
-    // 13. IN-APP CONFIRM DIALOG & TOAST SYSTEM (NO ALERT/CONFIRM)
+    // 14. IN-APP CONFIRM DIALOG & TOAST SYSTEM
     // =========================================================================
     let confirmCallback = null;
 
@@ -1916,7 +2414,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Start app on load
     window.onload = initApp;
   </script>
 </body>
